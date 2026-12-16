@@ -1,5 +1,6 @@
 import type { Chapter } from './types';
 import { advancedChapters } from './chapters-advanced';
+import { lessons } from './lessons';
 
 const basicChapters: Chapter[] = [
   {
@@ -171,4 +172,7 @@ const basicChapters: Chapter[] = [
 ];
 
 /** Alle Kapitel in Spielreihenfolge. */
-export const chapters: Chapter[] = [...basicChapters, ...advancedChapters];
+export const chapters: Chapter[] = [...basicChapters, ...advancedChapters].map((c) => ({
+  ...c,
+  lesson: lessons[c.number],
+}));

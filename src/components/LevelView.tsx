@@ -3,17 +3,20 @@ import CodeMirror from '@uiw/react-codemirror';
 import { java } from '@codemirror/lang-java';
 import { javaCompletions } from '../editor/javaCompletion';
 import { checkLevel, type CheckResult } from '../levels/check';
-import type { Level } from '../levels/types';
+import type { Lesson, Level } from '../levels/types';
 
 interface Props {
   level: Level;
+  /** Lektion des Kapitels. Wird beim ersten Level offen gezeigt, danach eingeklappt. */
+  lesson?: Lesson;
+  isFirstInChapter: boolean;
   hasNext: boolean;
   onBack: () => void;
   onSolved: () => void;
   onNext: () => void;
 }
 
-export function LevelView({ level, hasNext, onBack, onSolved, onNext }: Props) {
+export function LevelView({ level, lesson, isFirstInChapter, hasNext, onBack, onSolved, onNext }: Props) {
   const [code, setCode] = useState(level.starter);
   const [result, setResult] = useState<CheckResult | null>(null);
   const [hintsShown, setHintsShown] = useState(0);
@@ -35,6 +38,19 @@ export function LevelView({ level, hasNext, onBack, onSolved, onNext }: Props) {
       </nav>
 
       <h1 className="level-title-big">{level.title}</h1>
+
+      {lesson && (
+        <details className="lesson" open={isFirstInChapter}>
+          <summary>📖 Lektion: {lesson.title}</summary>
+          {lesson.paragraphs.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+          <div className="lesson-example">
+            <span className="lesson-example-label">Beispiel</span>
+            <pre>{lesson.example}</pre>
+          </div>
+        </details>
+      )}
 
       <section className="dialog" aria-label="Geschichte">
         <span className="speaker" aria-hidden="true">🧑‍🌾</span>

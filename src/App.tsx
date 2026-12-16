@@ -26,7 +26,7 @@ export default function App() {
 
   const index = current ? allLevels.findIndex((l) => l.id === current.id) : -1;
   const nextLevel = index >= 0 ? allLevels[index + 1] : undefined;
-  const percent = Math.round((done.length / allLevels.length) * 100);
+  const currentChapter = current ? chapters.find((c) => c.number === current.chapter) : undefined;
 
   return (
     <div className="app">
@@ -38,21 +38,15 @@ export default function App() {
             <small>Java lernen, Schritt für Schritt</small>
           </span>
         </button>
-        <div className="progress" aria-label={`${done.length} von ${allLevels.length} Leveln gelöst`}>
-          <div className="progress-bar">
-            <span style={{ width: `${percent}%` }} />
-          </div>
-          <small>
-            {done.length} / {allLevels.length} gelöst
-          </small>
-        </div>
       </header>
 
       <main>
-        {current ? (
+        {current && currentChapter ? (
           <LevelView
             key={current.id}
             level={current}
+            lesson={currentChapter.lesson}
+            isFirstInChapter={currentChapter.levels[0].id === current.id}
             hasNext={!!nextLevel}
             onBack={() => setCurrentId(null)}
             onSolved={() => markSolved(current.id)}

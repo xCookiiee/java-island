@@ -611,3 +611,54 @@ button.big {
     animation: none !important;
   }
 }
+
+/* ---------- Lektion ---------- */
+
+.lesson {
+  background: #f2fbff;
+  border: 1px solid #bfe3ef;
+  border-radius: 14px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+}
+
+.lesson summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--sea-900);
+  padding: 4px 0;
+}
+
+.lesson p {
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.lesson-example {
+  margin: 10px 0 6px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #1c3a46;
+}
+
+.lesson-example-label {
+  display: block;
+  background: #1c3a46;
+  color: #9fc3cf;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+}
+
+.lesson-example pre {
+  margin: 0;
+  padding: 10px 14px;
+  background: #0f2630;
+  color: #d8eef4;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  white-space: pre;
+  overflow-x: auto;
+}

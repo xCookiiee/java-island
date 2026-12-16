@@ -18,9 +18,18 @@ export interface Level {
   solution: string;
 }
 
+/** Erklärung, die vor den Leveln eines Kapitels steht. */
+export interface Lesson {
+  title: string;
+  paragraphs: string[];
+  /** Vollständiges Java-Programm, das die Erklärung zeigt. */
+  example: string;
+}
+
 export interface Chapter {
   number: number;
   title: string;
   subtitle: string;
   levels: Level[];
+  lesson?: Lesson;
 }
