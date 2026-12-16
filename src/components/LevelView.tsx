@@ -61,6 +61,14 @@ export function LevelView({ level, lesson, isFirstInChapter, hasNext, onBack, on
         </div>
       </section>
 
+      {level.concept && (
+        <section className="concept">
+          <h2 className="concept-title">{level.concept.title}</h2>
+          <p>{level.concept.text}</p>
+          {level.concept.example && <pre className="concept-example">{level.concept.example}</pre>}
+        </section>
+      )}
+
       <section className="task">
         <span className="task-label">Aufgabe</span>
         <p>{level.task}</p>

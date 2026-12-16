@@ -16,6 +16,8 @@ export interface Level {
   explanation: string;
   /** Musterlösung; wird in den Tests geprüft, damit jedes Level lösbar bleibt. */
   solution: string;
+  /** Spielerische Erklärung des neuen Wissens für dieses Level. */
+  concept?: Concept;
 }
 
 /** Erklärung, die vor den Leveln eines Kapitels steht. */
@@ -24,6 +26,14 @@ export interface Lesson {
   paragraphs: string[];
   /** Vollständiges Java-Programm, das die Erklärung zeigt. */
   example: string;
+}
+
+/** Spielerische Erklärung direkt vor der Aufgabe eines Levels. */
+export interface Concept {
+  title: string;
+  text: string;
+  /** Kurzes Codebeispiel zur Erklärung (kein vollständiges Programm). */
+  example?: string;
 }
 
 export interface Chapter {

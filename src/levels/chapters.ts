@@ -1,6 +1,7 @@
 import type { Chapter } from './types';
 import { advancedChapters } from './chapters-advanced';
 import { lessons } from './lessons';
+import { concepts } from './concepts';
 
 const basicChapters: Chapter[] = [
   {
@@ -175,4 +176,5 @@ const basicChapters: Chapter[] = [
 export const chapters: Chapter[] = [...basicChapters, ...advancedChapters].map((c) => ({
   ...c,
   lesson: lessons[c.number],
+  levels: c.levels.map((l) => ({ ...l, concept: concepts[l.id] })),
 }));
