@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import CodeMirror from '@uiw/react-codemirror';
 import { java } from '@codemirror/lang-java';
+import { javaCompletions } from '../editor/javaCompletion';
 import { checkLevel, type CheckResult } from '../levels/check';
 import type { Level } from '../levels/types';
 
@@ -57,9 +58,9 @@ export function LevelView({ level, hasNext, onBack, onSolved, onNext }: Props) {
         <CodeMirror
           value={code}
           height="260px"
-          extensions={[java()]}
+          extensions={[java(), javaCompletions()]}
           onChange={(value) => setCode(value)}
-          basicSetup={{ lineNumbers: true, highlightActiveLine: true }}
+          basicSetup={{ lineNumbers: true, highlightActiveLine: true, autocompletion: false }}
         />
       </div>
 
